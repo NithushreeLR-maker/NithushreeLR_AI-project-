@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IP Security Checker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🔐 IP Security Checker</h1>
+
+        <p class="subtitle">
+            Check whether an IP address is valid and authorized.
+        </p>
+
+        <form method="POST">
+
+            <label for="ip_address">
+                Enter IP Address
+            </label>
+
+            <input
+                type="text"
+                id="ip_address"
+                name="ip_address"
+                placeholder="Example: 192.168.1.10"
+                value="{{ ip_address }}"
+                required
+            >
+
+            <button type="submit">
+                Check IP Address
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="result {{ status }}">
+
+            {% if status == "success" %}
+                <div class="icon">✓</div>
+            {% elif status == "warning" %}
+                <div class="icon">⚠</div>
+            {% else %}
+                <div class="icon">✕</div>
+            {% endif %}
+
+            <h2>{{ result }}</h2>
+
+            <p>
+                IP Address:
+                <strong>{{ ip_address }}</strong>
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

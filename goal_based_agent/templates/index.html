@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Goal-Based Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🤖 GOAL-BASED AGENT</h1>
+    <p class="subtitle">Artificial Intelligence Practical No. 1</p>
+
+    <div class="info">
+        <div>
+            <b>Date</b>
+            <p>{{ date }}</p>
+        </div>
+
+        <div>
+            <b>Time</b>
+            <p>{{ time }}</p>
+        </div>
+
+        <div>
+            <b>Operating System</b>
+            <p>{{ os_name }}</p>
+        </div>
+    </div>
+
+    <div class="agent-box">
+
+        <h2>Robot Navigation</h2>
+
+        <div class="details">
+            <p>Starting Position:
+                <span id="start">-</span>
+            </p>
+
+            <p>Goal Position:
+                <span id="goal">5</span>
+            </p>
+
+            <p>Status:
+                <span id="status">Ready</span>
+            </p>
+        </div>
+
+        <div class="track">
+
+            <div class="position" id="pos1">1</div>
+            <div class="line"></div>
+
+            <div class="position" id="pos2">2</div>
+            <div class="line"></div>
+
+            <div class="position" id="pos3">3</div>
+            <div class="line"></div>
+
+            <div class="position" id="pos4">4</div>
+            <div class="line"></div>
+
+            <div class="position goal">5</div>
+
+        </div>
+
+        <div id="robot">🤖</div>
+
+        <button onclick="startAgent()">
+            Start Agent
+        </button>
+
+        <div class="output">
+            <h3>Agent Output</h3>
+            <div id="output">
+                Click "Start Agent" to begin.
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+async function startAgent() {
+
+    document.getElementById("status").innerText = "AI is Planning Path...";
+    document.getElementById("output").innerHTML =
+        "AI is Planning Path...";
+
+    const response = await fetch("/start");
+    const data = await response.json();
+
+    document.getElementById("start").innerText = data.start;
+    document.getElementById("goal").innerText = data.goal;
+
+    let output = "Robot Current Position : " + data.start + "<br>";
+    output += "Goal Position : " + data.goal + "<br><br>";
+
+    output += "AI is Planning Path...<br><br>";
+
+    let robot = document.getElementById("robot");
+
+    let positions = data.path;
+
+    for (let i = 0; i < positions.length; i++) {
+
+        let position = positions[i];
+
+        document.getElementById("status").innerText =
+            "Robot Moving Forward...";
+
+        output += "Robot Moving Forward...<br>";
+        output += "Current Position : " + position + "<br>";
+
+        document.getElementById("output").innerHTML = output;
+
+        robot.style.left = ((position - 1) * 20) + "%";
+
+        await new Promise(resolve =>
+            setTimeout(resolve, 1000)
+        );
+    }
+
+    document.getElementById("status").innerText =
+        "Goal Reached Successfully!";
+
+    output += "<br><b>Goal Reached Successfully!</b><br>";
+    output += "Robot Arrived at Position " + data.goal;
+
+    document.getElementById("output").innerHTML = output;
+}
+
+</script>
+
+</body>
+</html>

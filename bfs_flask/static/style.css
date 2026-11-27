@@ -1,0 +1,149 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f5f9;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+}
+
+.info {
+    display: flex;
+    justify-content: space-around;
+    background: white;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #ccc;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    margin: 25px 0;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #ccc;
+}
+
+.card h2 {
+    text-align: center;
+}
+
+
+/* Graph */
+
+.graph {
+    text-align: center;
+}
+
+.connections {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin: 35px 0;
+}
+
+.node {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    transition: 0.4s;
+}
+
+.level1 {
+    margin: auto;
+}
+
+.node.active {
+    transform: scale(1.2);
+    background: #ffd166;
+}
+
+.node.visited {
+    background: #90ee90;
+}
+
+
+/* BFS Information */
+
+.status {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.status p {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.list {
+    background: #f3f3f3;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 20px;
+    font-weight: bold;
+}
+
+.traversal {
+    background: #e8f5e9;
+    padding: 18px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* Buttons */
+
+button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #555;
+}
+
+.reset {
+    margin-left: 10px;
+}
+
+
+/* Output */
+
+.output {
+    line-height: 1.8;
+}
+
+#status {
+    color: #333;
+}

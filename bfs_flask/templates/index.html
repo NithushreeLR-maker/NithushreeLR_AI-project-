@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>BFS Graph Traversal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>BREADTH FIRST SEARCH</h1>
+
+    <p class="subtitle">
+        AI Practical No. 2 | Graph Traversal using BFS
+    </p>
+
+
+    <!-- System Information -->
+
+    <div class="info">
+
+        <div>
+            <b>Date</b>
+            <p>{{ date }}</p>
+        </div>
+
+        <div>
+            <b>Time</b>
+            <p>{{ time }}</p>
+        </div>
+
+        <div>
+            <b>Operating System</b>
+            <p>{{ os_name }}</p>
+        </div>
+
+    </div>
+
+
+    <!-- Graph -->
+
+    <div class="card">
+
+        <h2>Graph Structure</h2>
+
+        <div class="graph">
+
+            <div class="node level1" id="node-A">A</div>
+
+            <div class="connections">
+
+                <div class="node" id="node-B">B</div>
+                <div class="node" id="node-C">C</div>
+
+            </div>
+
+            <div class="connections">
+
+                <div class="node" id="node-D">D</div>
+                <div class="node" id="node-E">E</div>
+                <div class="node" id="node-F">F</div>
+                <div class="node" id="node-G">G</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BFS Information -->
+
+    <div class="card">
+
+        <h2>BFS Traversal</h2>
+
+        <div class="status">
+
+            <div>
+                <b>Starting Node</b>
+                <p id="start">A</p>
+            </div>
+
+            <div>
+                <b>Current Node</b>
+                <p id="current">-</p>
+            </div>
+
+            <div>
+                <b>Status</b>
+                <p id="status">Ready</p>
+            </div>
+
+        </div>
+
+
+        <h3>Queue</h3>
+
+        <div id="queue" class="list">
+            Empty
+        </div>
+
+
+        <h3>Visited Nodes</h3>
+
+        <div id="visited" class="list">
+            Empty
+        </div>
+
+
+        <h3>Traversal Order</h3>
+
+        <div id="traversal" class="traversal">
+            -
+        </div>
+
+
+        <button onclick="startBFS()">
+            Start BFS
+        </button>
+
+        <button onclick="location.reload()" class="reset">
+            Reset
+        </button>
+
+    </div>
+
+
+    <!-- Output -->
+
+    <div class="card output">
+
+        <h2>Algorithm Output</h2>
+
+        <div id="output">
+            Click "Start BFS" to begin traversal.
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+async function startBFS() {
+
+    document.getElementById("status").innerText =
+        "AI is Preparing BFS Traversal...";
+
+    document.getElementById("output").innerHTML =
+        "AI is Preparing BFS Traversal...<br><br>";
+
+    const response = await fetch("/bfs");
+
+    const data = await response.json();
+
+    let output =
+        "Starting Node : " + data.start + "<br><br>";
+
+    let traversal = [];
+
+    for (let step of data.steps) {
+
+        let current = step.current;
+
+        document.getElementById("current").innerText =
+            current;
+
+        document.getElementById("status").innerText =
+            "Checking Neighbor Nodes...";
+
+        // Highlight current node
+
+        document.querySelectorAll(".node").forEach(node => {
+            node.classList.remove("active");
+        });
+
+        document.getElementById("node-" + current)
+            .classList.add("active");
+
+
+        // Update queue
+
+        document.getElementById("queue").innerHTML =
+            step.queue.length > 0
+            ? step.queue.join(" → ")
+            : "Empty";
+
+
+        // Update visited
+
+        document.getElementById("visited").innerHTML =
+            step.visited.join(" → ");
+
+
+        if (step.found) {
+
+            output +=
+                "Current Node : " + current + "<br>";
+
+            output +=
+                "Found New Node : " + step.found + "<br>";
+
+            output +=
+                "Added to Queue : " + step.found + "<br><br>";
+
+        }
+        else {
+
+            if (!traversal.includes(current)) {
+
+                traversal.push(current);
+
+            }
+
+            output +=
+                "Current Node : " + current + "<br>";
+
+            output +=
+                "Checking Neighbor Nodes...<br><br>";
+        }
+
+
+        document.getElementById("traversal").innerText =
+            traversal.join(" → ");
+
+
+        document.getElementById("output").innerHTML =
+            output;
+
+        await new Promise(resolve =>
+            setTimeout(resolve, 1000)
+        );
+    }
+
+
+    // Final traversal
+
+    document.querySelectorAll(".node").forEach(node => {
+        node.classList.remove("active");
+    });
+
+    data.visited.forEach(node => {
+
+        document.getElementById("node-" + node)
+            .classList.add("visited");
+
+    });
+
+
+    document.getElementById("current").innerText =
+        "-";
+
+    document.getElementById("status").innerText =
+        "BFS Traversal Completed";
+
+
+    document.getElementById("queue").innerText =
+        "Empty";
+
+
+    document.getElementById("visited").innerText =
+        data.visited.join(" → ");
+
+
+    document.getElementById("traversal").innerText =
+        data.visited.join(" → ");
+
+
+    document.getElementById("output").innerHTML +=
+        "<br><b>BFS TRAVERSAL COMPLETED</b><br><br>" +
+        "Final Visited Nodes : " +
+        data.visited.join(" ") +
+        "<br>Total Nodes Visited : " +
+        data.total +
+        "<br><br>Traversal Completed Successfully.";
+
+}
+
+</script>
+
+</body>
+
+</html>

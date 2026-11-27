@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BayesCare X | Bayesian Patient Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="background-grid"></div>
+
+<header class="topbar">
+
+    <div class="brand">
+
+        <div class="logo">
+            B
+        </div>
+
+        <div>
+            <h1>BayesCare <span>X</span></h1>
+            <p>Intelligent Bayesian Prediction Laboratory</p>
+        </div>
+
+    </div>
+
+    <div class="engine-status">
+
+        <span class="status-dot"></span>
+
+        BAYESIAN ENGINE
+        <strong>ONLINE</strong>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div>
+
+            <div class="eyebrow">
+                PROBABILITY MEETS INTELLIGENCE
+            </div>
+
+            <h2>
+                Patient prediction powered by
+                <span>Bayesian inference.</span>
+            </h2>
+
+            <p>
+                Explore how patient evidence changes posterior
+                probability through an interactive Bayesian Network.
+            </p>
+
+        </div>
+
+        <div class="hero-orbit">
+
+            <div class="orbit orbit-1"></div>
+            <div class="orbit orbit-2"></div>
+
+            <div class="core">
+                <span>AI</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">◉</div>
+
+            <div>
+                <span>DATASET</span>
+                <strong>{{ dataset.records }}</strong>
+                <small>Records</small>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">⌁</div>
+
+            <div>
+                <span>FEATURES</span>
+                <strong>{{ dataset.features }}</strong>
+                <small>Clinical variables</small>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">◆</div>
+
+            <div>
+                <span>CLASSES</span>
+                <strong>{{ dataset.classes }}</strong>
+                <small>Prediction states</small>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">✦</div>
+
+            <div>
+                <span>MODEL</span>
+                <strong>BN</strong>
+                <small>Probabilistic inference</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PATIENT ANALYSIS -->
+
+    <section class="section-heading">
+
+        <div>
+            <span>01 / PATIENT ANALYSIS</span>
+            <h3>Analyze Patient Evidence</h3>
+        </div>
+
+        <p>
+            Provide discretized patient observations and
+            run Bayesian inference.
+        </p>
+
+    </section>
+
+
+    <section class="analysis-grid">
+
+
+        <!-- FORM -->
+
+        <div class="glass-card patient-card">
+
+            <div class="card-heading">
+
+                <div>
+                    <span>PATIENT INFORMATION</span>
+                    <h3>Clinical Evidence</h3>
+                </div>
+
+                <div class="card-number">
+                    01
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <div class="field">
+
+                    <label>Age Group</label>
+
+                    <select id="AgeGroup">
+
+                        {% for value in states["AgeGroup"] %}
+                        <option value="{{ value }}">
+                            {{ value }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Sex</label>
+
+                    <select id="Sex">
+
+                        {% for value in states["Sex"] %}
+                        <option value="{{ value }}">
+                            {{ value }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Chest Pain</label>
+
+                    <select id="ChestPain">
+
+                        {% for value in states["ChestPain"] %}
+                        <option value="{{ value }}">
+                            Type {{ value }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Blood Pressure</label>
+
+                    <select id="BloodPressure">
+
+                        {% for value in states["BloodPressure"] %}
+                        <option value="{{ value }}">
+                            {{ value }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Cholesterol</label>
+
+                    <select id="Cholesterol">
+
+                        {% for value in states["Cholesterol"] %}
+                        <option value="{{ value }}">
+                            {{ value }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Fasting Sugar</label>
+
+                    <select id="FastingSugar">
+
+                        {% for value in states["FastingSugar"] %}
+                        <option value="{{ value }}">
+                            {{ value }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Resting ECG</label>
+
+                    <select id="RestingECG">
+
+                        {% for value in states["RestingECG"] %}
+                        <option value="{{ value }}">
+                            Type {{ value }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Heart Rate</label>
+
+                    <select id="HeartRate">
+
+                        {% for value in states["HeartRate"] %}
+                        <option value="{{ value }}">
+                            {{ value }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Exercise Angina</label>
+
+                    <select id="ExerciseAngina">
+
+                        {% for value in states["ExerciseAngina"] %}
+                        <option value="{{ value }}">
+                            {{ value }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>ST Depression</label>
+
+                    <select id="OldPeak">
+
+                        {% for value in states["OldPeak"] %}
+                        <option value="{{ value }}">
+                            {{ value }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Major Vessels</label>
+
+                    <select id="MajorVessels">
+
+                        {% for value in states["MajorVessels"] %}
+                        <option value="{{ value }}">
+                            {{ value }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Thalassemia</label>
+
+                    <select id="Thalassemia">
+
+                        {% for value in states["Thalassemia"] %}
+                        <option value="{{ value }}">
+                            Type {{ value }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <button class="primary-button"
+                    onclick="analyzePatient()">
+
+                <span>RUN BAYESIAN ANALYSIS</span>
+
+                <b>→</b>
+
+            </button>
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div class="glass-card result-card">
+
+            <div class="card-heading">
+
+                <div>
+                    <span>BAYESIAN PREDICTION</span>
+                    <h3>Posterior Probability</h3>
+                </div>
+
+                <div class="live-badge">
+                    LIVE
+                </div>
+
+            </div>
+
+
+            <div class="probability-area">
+
+                <div class="gauge">
+
+                    <svg viewBox="0 0 220 220">
+
+                        <circle
+                            class="gauge-bg"
+                            cx="110"
+                            cy="110"
+                            r="88">
+                        </circle>
+
+                        <circle
+                            id="gaugeProgress"
+                            class="gauge-progress"
+                            cx="110"
+                            cy="110"
+                            r="88">
+                        </circle>
+
+                    </svg>
+
+                    <div class="gauge-value">
+
+                        <strong id="probability">
+                            0.0%
+                        </strong>
+
+                        <span>POSTERIOR</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="prediction-label">
+
+                    <span>MODEL OUTPUT</span>
+
+                    <h2 id="prediction">
+                        Waiting...
+                    </h2>
+
+                    <p id="predictionText">
+                        Enter patient evidence and run analysis.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="probability-bars">
+
+                <div class="bar-row">
+
+                    <div>
+                        <span>Disease</span>
+                        <strong id="diseaseProbability">
+                            0%
+                        </strong>
+                    </div>
+
+                    <div class="bar">
+                        <div id="diseaseBar"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="bar-row">
+
+                    <div>
+                        <span>No Disease</span>
+                        <strong id="healthyProbability">
+                            0%
+                        </strong>
+                    </div>
+
+                    <div class="bar">
+                        <div id="healthyBar"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="explanation">
+
+                <div class="explanation-icon">
+                    ✦
+                </div>
+
+                <div>
+
+                    <strong>Bayesian reasoning</strong>
+
+                    <p id="explanationText">
+                        The posterior probability will be calculated
+                        from the supplied patient evidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INFERENCE FLOW -->
+
+    <section class="section-heading">
+
+        <div>
+            <span>02 / PROBABILITY INTELLIGENCE</span>
+            <h3>Prior → Evidence → Posterior</h3>
+        </div>
+
+    </section>
+
+
+    <section class="inference-flow">
+
+        <div class="flow-card">
+
+            <span>01</span>
+
+            <h3>PRIOR</h3>
+
+            <strong id="priorValue">—</strong>
+
+            <p>
+                Baseline probability learned from dataset.
+            </p>
+
+        </div>
+
+
+        <div class="flow-arrow">→</div>
+
+
+        <div class="flow-card active">
+
+            <span>02</span>
+
+            <h3>EVIDENCE</h3>
+
+            <strong id="evidenceValue">12</strong>
+
+            <p>
+                Patient observations supplied to the model.
+            </p>
+
+        </div>
+
+
+        <div class="flow-arrow">→</div>
+
+
+        <div class="flow-card">
+
+            <span>03</span>
+
+            <h3>POSTERIOR</h3>
+
+            <strong id="posteriorValue">—</strong>
+
+            <p>
+                Updated probability after inference.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- NETWORK -->
+
+    <section class="section-heading">
+
+        <div>
+            <span>03 / BAYESIAN NETWORK</span>
+            <h3>Probabilistic Relationship Map</h3>
+        </div>
+
+        <p>
+            Directed dependencies used by the inference engine.
+        </p>
+
+    </section>
+
+
+    <section class="glass-card network-card">
+
+        <div class="network">
+
+            <div class="network-node node-age">
+                AGE GROUP
+            </div>
+
+            <div class="network-node node-bp">
+                BLOOD PRESSURE
+            </div>
+
+            <div class="network-node node-chest">
+                CHEST PAIN
+            </div>
+
+            <div class="network-node node-chol">
+                CHOLESTEROL
+            </div>
+
+            <div class="network-node node-heart">
+                HEART RATE
+            </div>
+
+            <div class="network-node node-exercise">
+                EXERCISE ANGINA
+            </div>
+
+            <div class="network-node node-risk">
+                CLINICAL<br>EVIDENCE
+            </div>
+
+            <div class="network-node node-target">
+                HEART DISEASE
+                <small>POSTERIOR</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHART -->
+
+    <section class="section-heading">
+
+        <div>
+            <span>04 / PROBABILITY VIEW</span>
+            <h3>Posterior Distribution</h3>
+        </div>
+
+    </section>
+
+
+    <section class="chart-grid">
+
+        <div class="glass-card chart-card">
+
+            <canvas id="probabilityChart"></canvas>
+
+        </div>
+
+
+        <div class="glass-card insight-card">
+
+            <span>MODEL INSIGHT</span>
+
+            <h3 id="insightTitle">
+                Awaiting analysis
+            </h3>
+
+            <p id="insightDescription">
+                Run the Bayesian model to generate an
+                evidence-based posterior distribution.
+            </p>
+
+            <div class="insight-line"></div>
+
+            <small>
+                This interface is an educational demonstration
+                of probabilistic inference and is not a medical
+                diagnosis system.
+            </small>
+
+        </div>
+
+    </section>
+
+
+    <!-- DATASET LAB -->
+
+    <section class="section-heading">
+
+        <div>
+            <span>05 / DATASET LABORATORY</span>
+            <h3>Explore the Training Data</h3>
+        </div>
+
+    </section>
+
+
+    <section class="dataset-grid">
+
+        <div class="glass-card dataset-summary">
+
+            <h3>Dataset Overview</h3>
+
+            <div class="dataset-number">
+                {{ dataset.records }}
+            </div>
+
+            <p>records processed</p>
+
+            <div class="dataset-mini">
+
+                <div>
+                    <strong>{{ dataset.disease }}</strong>
+                    <span>Disease Class</span>
+                </div>
+
+                <div>
+                    <strong>{{ dataset.healthy }}</strong>
+                    <span>Healthy Class</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="glass-card table-card">
+
+            <div class="table-header">
+
+                <div>
+                    <span>DATA PREVIEW</span>
+                    <h3>Processed Records</h3>
+                </div>
+
+                <button onclick="loadDataset()">
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr id="tableHead"></tr>
+                    </thead>
+
+                    <tbody id="tableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHAT IF -->
+
+    <section class="section-heading">
+
+        <div>
+            <span>06 / WHAT IF SIMULATOR</span>
+            <h3>Explore Probability Changes</h3>
+        </div>
+
+        <p>
+            Change patient evidence and observe how the
+            posterior probability responds.
+        </p>
+
+    </section>
+
+
+    <section class="glass-card whatif-card">
+
+        <div class="whatif-content">
+
+            <div>
+
+                <span>INTERACTIVE SIMULATION</span>
+
+                <h3>
+                    What happens if the evidence changes?
+                </h3>
+
+                <p>
+                    Modify any patient parameter above and
+                    run the analysis again to compare the
+                    posterior distribution.
+                </p>
+
+            </div>
+
+
+            <div class="whatif-result">
+
+                <div>
+
+                    <span>CURRENT POSTERIOR</span>
+
+                    <strong id="whatIfProbability">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="change-indicator"
+                     id="changeIndicator">
+
+                    Ready
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <div>
+            <strong>BayesCare X</strong>
+            <span>
+                Intelligent Bayesian Patient Prediction Laboratory
+            </span>
+        </div>
+
+        <p>
+            Educational AI project • Flask • Pandas • pgmpy
+        </p>
+
+    </footer>
+
+</main>
+
+
+<script>
+
+    const datasetPreview = {{ preview | tojson }};
+
+</script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
